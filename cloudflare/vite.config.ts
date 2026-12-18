@@ -43,7 +43,7 @@ export default defineConfig({
             },
             typecheck: {
                 dependsOn: ["typegen:cloudflare"],
-                command: "tsc",
+                command: "tsrs",
                 cache: false,
             },
         },

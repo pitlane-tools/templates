@@ -30,6 +30,7 @@ Each template ships a GitHub Actions deploy workflow following the [Pitlane depl
 - **One app, many platforms.** The guest book (schema-validated form writes, streamed HTML, a hydrated island) is identical everywhere; only the database middleware and the deploy surface change.
 - **Official server rendering.** All five SSR starters pass the `pitlane/assets` resolver to `render({ assets })` from `remix/middleware/render`. Remix owns client-entry resolution and frame rendering; templates do not provide custom resolver hooks. GitHub Pages uses `remix/spa`.
 - **Vite+ canonical.** Templates use [Vite+](https://viteplus.dev) (`vp`) for dev, build, tasks, formatting, and linting. Templates with a database prepare it in their `dev` task, so start them with `vp run dev` (or its shorthand, `vpr dev`); the built-in `vp dev` starts only Vite's dev server and skips that setup.
+- **tsrs for types.** Each template pins [tsrs](https://github.com/oxc-project/tsrs) `7.1.0-rc.5`, the Rust port of TypeScript 7. `vp run typecheck` runs it directly, and `vp check` type-checks and runs Oxlint's type-aware rules through the `tsrs-lint` bundled with Vite+.
 - **PostgreSQL templates develop against PGlite.** `netlify` and `vercel` start a project-local [PGlite](https://pglite.dev) socket server on `vp run dev` and inject `DATABASE_URL` — no Docker, no local Postgres — while production always points at a real PostgreSQL server through the same migrations and client.
 
 ## Installed documentation
