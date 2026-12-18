@@ -24,7 +24,7 @@ export default defineConfig({
                 command: "rm -rf db/data.db",
             },
             typecheck: {
-                command: "tsc",
+                command: "tsrs",
                 cache: false,
             },
         },

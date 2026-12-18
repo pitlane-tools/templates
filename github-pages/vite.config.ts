@@ -31,7 +31,7 @@ export default defineConfig({
                 cache: false,
             },
             typecheck: {
-                command: "tsc",
+                command: "tsrs",
                 cache: false,
             },
         },

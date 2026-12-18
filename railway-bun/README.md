@@ -46,7 +46,16 @@ vp preview          # serve the production build
 vp check            # format, lint, and type-check
 vp run db:migrate   # apply pending migrations
 vp run db:reset     # delete the local database
-vp run typecheck    # typecheck using tsc
+vp run typecheck    # typecheck using tsrs
+```
+
+Type checking uses [tsrs](https://github.com/oxc-project/tsrs), the Rust port of TypeScript 7. `vp run typecheck` runs the app's pinned `tsrs` against `tsconfig.json`. `vp check` also reports type errors, along with Oxlint's type-aware rules, through the `tsrs-lint` that Vite+ bundles. To use the same compiler in VS Code on macOS or Linux, install the TypeScript 7 extension (`TypeScriptTeam.native-preview`) and add this to `.vscode/settings.json`:
+
+```json
+{
+    "js/ts.experimental.useTsgo": true,
+    "js/ts.tsdk.path": "./node_modules/tsrs/tsdk"
+}
 ```
 
 ## Production
