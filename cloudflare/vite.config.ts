@@ -29,9 +29,12 @@ export default defineConfig({
                 dependsOn: ["db:generate"],
                 command: "node db/apply-migrations.ts --local",
             },
+            // Uncached: it changes the remote database, and only uncached tasks inherit
+            // CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
             "db:migrate:remote": {
                 dependsOn: ["db:generate"],
                 command: "node db/apply-migrations.ts",
+                cache: false,
             },
             "db:reset": {
                 command: "rm -rf .cloudflare/state/v3/d1",
